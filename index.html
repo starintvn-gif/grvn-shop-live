@@ -68,8 +68,8 @@
       </div>
       <aside class="hero-panel" aria-label="플랫폼 요약">
         <div class="kpi-grid">
-          <div><strong>4</strong><span>영상 카드</span></div>
-          <div><strong>20</strong><span>PIP 연결 상품</span></div>
+          <div><strong id="homeClipCount">1</strong><span>영상 카드</span></div>
+          <div><strong id="homeProductCount">–</strong><span>PIP 연결 상품</span></div>
           <div><strong>새창</strong><span>의상별 상세 랜딩</span></div>
         </div>
       </aside>
@@ -87,18 +87,13 @@
       <div class="section-head legacy-filter">
         <h2>기존 필터</h2>
         <label class="search-label">인플루언서, 상품명, 상품군 검색
-          <input id="search" type="search" placeholder="예: 이우정, 원피스, 블라우스" autocomplete="off">
+          <input id="search" type="search" placeholder="예: 송지은, 원피스, 블라우스" autocomplete="off">
         </label>
       </div>
       <div class="filter-block legacy-filter">
         <p class="filter-label">인플루언서별 영상</p>
         <div id="influencerTabs" class="tabs" role="tablist" aria-label="인플루언서 영상 필터"><button class="tab" type="button"
-            data-filter-kind="influencer" data-value="all" aria-selected="true">전체</button><button class="tab"
-            type="button" data-filter-kind="influencer" data-value="이우정" aria-selected="false">이우정</button><button
-            class="tab" type="button" data-filter-kind="influencer" data-value="박혜훈"
-            aria-selected="false">박혜훈</button><button class="tab" type="button" data-filter-kind="influencer"
-            data-value="김보경" aria-selected="false">김보경</button><button class="tab" type="button"
-            data-filter-kind="influencer" data-value="송지은" aria-selected="false">송지은</button></div>
+            data-filter-kind="influencer" data-value="all" aria-selected="true">전체</button></div>
       </div>
       <div class="filter-block legacy-filter">
         <p class="filter-label">영상 속 상품군</p>
@@ -175,40 +170,9 @@
     window.GRVN_API_BASE = "https://api.grvn.shop";
   </script>
   <script src="./data.js?v=20260529-video-fix"></script>
-  <script src="./shop.js?v=20260624-grandopen-popup-v1"></script>
+  <script src="./shop.js?v=20261203-songjieun-relaunch"></script>
   <script src="./grvn-home.js?v=20260909-mobile-v4"></script>
 
-  <!-- GRAND OPEN POPUP -->
-  <div id="grandOpenPopup" class="grand-open-popup">
-    <div class="grand-open-backdrop"></div>
-
-    <div class="grand-open-box">
-      <button id="grandOpenClose" class="grand-open-close" type="button" aria-label="팝업 닫기">
-        ×
-      </button>
-
-      <p class="grand-open-label">GRVN OFFICIAL LAUNCH</p>
-
-      <h2>
-        2026. 09.28 MON<br>
-        GRAND OPEN
-      </h2>
-
-      <p class="grand-open-copy">
-        숏폼커머스와 어필리에이트 협업이 만나는<br>
-        새로운 콘텐츠 커머스 플랫폼이 시작됩니다.
-      </p>
-
-      <a class="grand-open-btn" href="#shop">
-        먼저 둘러보기
-      </a>
-
-      <label class="grand-open-today">
-        <input id="grandOpenTodayClose" type="checkbox">
-        오늘 하루 보지 않기
-      </label>
-    </div>
-  </div>
 </body>
 
 </html>

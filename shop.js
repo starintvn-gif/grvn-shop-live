@@ -172,6 +172,14 @@ function productType(name) {
   return '기타';
 }
 
+// Retire the old homepage clips while allowing new clip IDs to appear.
+const hiddenLegacyClipIds = new Set([
+  'woojung_reels',
+  'hyeho_reels',
+  'kimbokyung_reels',
+  'josooah_tweet_reels'
+]);
+
 function buildClipGroups() {
   const map = new Map();
   ACTIVE_PRODUCTS.forEach(product => {
@@ -181,6 +189,8 @@ function buildClipGroups() {
     }
 
     const clipId = product.defaultClip || product.video || product.defaultInfluencer || 'stn-shortform';
+    if (hiddenLegacyClipIds.has(clipId)) return;
+
     if (!map.has(clipId)) {
       map.set(clipId, {
         id: clipId,
@@ -287,8 +297,12 @@ function renderFilterTabs() {
   const typeTabs = document.getElementById('typeTabs');
   if (!influencerTabs || !typeTabs) return;
   const clips = buildClipGroups();
+  document.getElementById('homeClipCount').textContent = clips.length;
+  document.getElementById('homeProductCount').textContent = clips.reduce(
+    (total, clip) => total + clip.products.length, 0
+  );
   const influencers = ['all', ...new Set(clips.map(c => c.influencer).filter(Boolean))];
-  const types = ['all', ...new Set(ACTIVE_PRODUCTS.map(p => productType(p.name)))];
+  const types = ['all', ...new Set(clips.flatMap(clip => clip.products.map(product => product.productType)))];
   const label = v => v === 'all' ? '전체' : v;
   influencerTabs.innerHTML = influencers.map(v => `<button class="tab" type="button" data-filter-kind="influencer" data-value="${v}" aria-selected="${activeInfluencer === v}">${label(v)}</button>`).join('');
   typeTabs.innerHTML = types.map(v => `<button class="tab small-tab" type="button" data-filter-kind="type" data-value="${v}" aria-selected="${activeType === v}">${label(v)}</button>`).join('');
@@ -343,44 +357,4 @@ async function initShop() {
 
 initShop();
 
-/* ================================
-   GRAND OPEN POPUP / 2026-06-24
-================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const popup = document.getElementById('grandOpenPopup');
-  const closeBtn = document.getElementById('grandOpenClose');
-  const todayClose = document.getElementById('grandOpenTodayClose');
-
-  if (!popup || !closeBtn) return;
-
-  const todayKey = 'grvn_grand_open_popup_closed_date';
-  const today = new Date().toISOString().slice(0, 10);
-  const savedDate = localStorage.getItem(todayKey);
-
-  if (savedDate !== today) {
-    popup.classList.add('is-active');
-  }
-
-  const closePopup = () => {
-    if (todayClose && todayClose.checked) {
-      localStorage.setItem(todayKey, today);
-    }
-
-    popup.classList.remove('is-active');
-  };
-
-  closeBtn.addEventListener('click', closePopup);
-
-  popup.addEventListener('click', (event) => {
-    if (event.target.classList.contains('grand-open-backdrop')) {
-      closePopup();
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closePopup();
-    }
-  });
-});
