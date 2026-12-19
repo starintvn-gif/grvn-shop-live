@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리미엄 셀렉션 | GRVN</title>
+<meta name="description" content="GRVN의 모피, 주얼리와 프리미엄 상품을 한곳에서 만나보세요. 로드샵에서 직접 착용해 보실 수 있습니다.">
+<link rel="stylesheet" href="./premium.css">
+<script src="./premium.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="../" aria-label="GRVN 홈">GRVN</a><a href="#visit">매장 안내</a></header>
+<main>
+<section class="intro" id="intro">
+  <p class="label">DE PLATFORM GRVN</p>
+  <h1>프리미엄 셀렉션</h1>
+  <p>모피부터 주얼리까지. 사진과 영상으로 살펴보고, 매장에서 직접 착용해 보세요.</p>
+</section>
+<section id="listing" aria-label="상품 목록">
+  <nav class="filters" aria-label="상품 카테고리">
+    <button type="button" data-category="all" aria-pressed="true">전체</button><button type="button" data-category="fur" aria-pressed="false">모피</button><button type="button" data-category="jewelry" aria-pressed="false">주얼리</button><button type="button" data-category="other" aria-pressed="false">기타 프리미엄</button>
+  </nav>
+  <p id="status" role="status">상품을 불러오는 중입니다.</p>
+  <div id="grid" class="grid"></div>
+  <noscript>상품 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+</section>
+<article id="detail" hidden aria-label="상품 상세"></article>
+<section class="visit" id="visit">
+  <div><p class="label">GRVN ROAD SHOP</p><h2>착용과 구매 안내</h2><p>모피와 100만 원 이상 상품은 매장에서 직접 착용해 보신 뒤 구매하시는 것을 권해드립니다.</p>
+  <address>서울 서초구 주흥5길 1, 1층 · 주차 가능</address></div>
+  <a class="action" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%A3%BC%ED%9D%A55%EA%B8%B8%201" target="_blank" rel="noopener">네이버 지도에서 위치 보기</a>
+</section>
+</main>
+<footer>© De Platform GRVN</footer>
+</body>
+</html>
