@@ -11,7 +11,7 @@ function cards(products,category){
  const items=products.filter(p=>category==='all'||(category==='fur'?(p.category==='fur'||!!p.views):p.category===category));
  grid.replaceChildren();for(const p of items){
   const c=link('',p.existingPage&&!p.views?'../products/'+p.existingPage+'/':'./?product='+encodeURIComponent(p.slug),'card');
-  c.append(img(p.image,p.name,'cover'),el('p',categories[p.category],'label'),el('h2',p.name),price(p));grid.append(c);
+  c.append(img(p.image,p.name,'cover'),el('p',categories[p.category],'label'),el('h2',p.name),price(p),el('span',p.detailImage?'상품 상세페이지 보기 →':'상품 보기 →','card-detail'));grid.append(c);
  }
  status.textContent=items.length?items.length+'개 상품':'현재 공개된 상품이 없습니다.';
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
@@ -67,11 +67,11 @@ function show(p){
  const layout=el('div','','detail-grid'),body=el('div');
  body.append(el('p','DE PLATFORM GRVN · '+categories[p.category],'label'),el('h1',p.name),price(p),el('p','부가세 포함 · 판매가격','hint'));
  if(p.description)body.append(el('p',p.description,'description'));
- body.append(link('로드샵 방문 · 구매 안내','#visit'));
+ const links=el('div','','detail-links');if(mediaPattern.test(p.detailImage))links.append(link('상품 상세페이지 바로보기 ↓','#product-lookbook'));links.append(link('로드샵 방문 · 구매 안내','#visit','shop-link'));body.append(links);
  const checkout=el('section','','buy-panel');body.append(checkout);layout.append(img(p.hero&&mediaPattern.test(p.hero)?p.hero:p.image,p.name,'cover'),body);detail.append(layout);
  paymentForm(p,checkout);
- if(mediaPattern.test(p.detailImage)){const s=el('section','','lookbook');s.append(el('h2','상품 상세 정보'),img(p.detailImage,p.name+' 소재, 스타일링 및 상품정보','detail-art'));detail.append(s)}
+ if(mediaPattern.test(p.detailImage)){const s=el('section','','lookbook');s.id='product-lookbook';const heading=el('div','','lookbook-heading'),a=link('상세 이미지 크게 보기 ↗',p.detailImage,'detail-open');a.target='_blank';a.rel='noopener';heading.append(el('h2','상품 상세페이지'),a);const art=img(p.detailImage,p.name+' 소재, 스타일링 및 상품정보','detail-art');art.loading='eager';const full=link('',p.detailImage,'detail-image-link');full.target='_blank';full.rel='noopener';full.append(art);s.append(heading,full);art.addEventListener('error',()=>{s.append(el('p','상세 이미지를 불러오지 못했습니다. 위의 크게 보기 링크를 눌러 주세요.','hint'));});detail.append(s)}
  if(p.fabric){const specs=el('dl','','specs');for(const [k,v] of [['소재',p.fabric],['색상',p.color],['제조국',p.country]]){specs.append(el('dt',k),el('dd',v))}detail.append(specs)}
  if(mediaPattern.test(p.video)){const s=el('section','','film');s.append(el('h2','상품 숏폼'));const video=el('video','','media');video.src=p.video;video.poster=p.hero||p.image;video.controls=true;video.playsInline=true;video.preload='none';s.append(video);detail.append(s)}
 }
-(async()=>{try{const r=await fetch('./catalog.json',{cache:'no-cache'});if(!r.ok)throw Error('catalog');const ps=await r.json();if(!Array.isArray(ps)||ps.some(p=>!valid(p))||new Set(ps.map(p=>p.slug)).size!==ps.length)throw Error('invalid');const slug=new URLSearchParams(location.search).get('product');const p=ps.find(p=>p.slug===slug);if(p&&!p.existingPage)return show(p);buttons.forEach(b=>b.addEventListener('click',()=>cards(ps,b.dataset.category)));cards(ps,'all');if(slug&&!p)status.textContent='상품을 찾을 수 없습니다.'}catch{status.textContent='상품 정보를 불러오지 못했습니다. 잠시 후 다시 열어주세요.'}})();
+(async()=>{try{const r=await fetch('./catalog.json?v=20261220-detail2',{cache:'no-cache'});if(!r.ok)throw Error('catalog');const ps=await r.json();if(!Array.isArray(ps)||ps.some(p=>!valid(p))||new Set(ps.map(p=>p.slug)).size!==ps.length)throw Error('invalid');const slug=new URLSearchParams(location.search).get('product');const p=ps.find(p=>p.slug===slug);if(p&&!p.existingPage)return show(p);buttons.forEach(b=>b.addEventListener('click',()=>cards(ps,b.dataset.category)));cards(ps,'all');if(slug&&!p)status.textContent='상품을 찾을 수 없습니다.'}catch{status.textContent='상품 정보를 불러오지 못했습니다. 잠시 후 다시 열어주세요.'}})();
