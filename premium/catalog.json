@@ -386,29 +386,5 @@
     "country": "중국",
     "stockConfirmed": false,
     "checkoutEnabled": false
-  },
-  {
-    "slug": "vintage-gold-stitch-bag",
-    "name": "빈티지 골드 스티치 레더백",
-    "english": "VINTAGE GOLD STITCH LEATHER BAG",
-    "brand": "",
-    "category": "other",
-    "price": 40000,
-    "image": "assets/vintage-gold-stitch-bag/cover.webp",
-    "hero": "assets/vintage-gold-stitch-bag/cover.webp",
-    "views": [
-      "assets/vintage-gold-stitch-bag/cover.webp"
-    ],
-    "detailImage": "assets/vintage-gold-stitch-bag/detail.jpg",
-    "video": "assets/vintage-gold-stitch-bag/film.mp4",
-    "description": "블랙 소가죽의 차분한 질감과 골드 톤 스티치 장식이 돋보이는 빈티지 스타일의 레더백입니다. 자연스럽게 볼륨이 형성되는 몸판과 넓은 플랩 디자인이 부드러운 실루엣을 연출하며, 플랩 가장자리를 따라 이어지는 대비색 스티치가 수공예적인 감성과 개성을 더합니다. 심플한 블랙 컬러를 바탕으로 장식 디테일을 강조해 클래식하면서도 빈티지한 분위기를 완성했습니다. 데님이나 레더 자켓, 심플한 코트 등과 매치해 일상적인 스타일에 감각적인 포인트를 더하기 좋은 아이템입니다.",
-    "headline": "골드 톤 스티치와 빈티지 레더의 조화",
-    "materialCopy": "블랙 소가죽의 차분한 질감과 골드 톤 스티치 장식이 돋보이는 빈티지 스타일의 레더백입니다. 자연스럽게 볼륨이 형성되는 몸판과 넓은 플랩 디자인이 부드러운 실루엣을 연출하며, 플랩 가장자리를 따라 이어지는 대비색 스티치가 수공예적인 감성과 개성을 더합니다.",
-    "stylingCopy": "심플한 블랙 컬러를 바탕으로 장식 디테일을 강조해 클래식하면서도 빈티지한 분위기를 완성했습니다. 데님이나 레더 자켓, 심플한 코트 등과 매치해 일상적인 스타일에 감각적인 포인트를 더하기 좋은 아이템입니다.",
-    "fabric": "소가죽",
-    "color": "딥네이비",
-    "country": "국내 작업으로 추정",
-    "stockConfirmed": false,
-    "checkoutEnabled": false
   }
 ]
